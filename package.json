@@ -38,11 +38,11 @@
     "vue": "^3.4.0"
   },
   "devDependencies": {
-    "@ckeditor/ckeditor5-dev-bump-year": "^63.1.1",
-    "@ckeditor/ckeditor5-dev-changelog": "^63.1.1",
-    "@ckeditor/ckeditor5-dev-ci": "^63.1.1",
-    "@ckeditor/ckeditor5-dev-release-tools": "^63.1.1",
-    "@ckeditor/ckeditor5-dev-utils": "^63.1.1",
+    "@ckeditor/ckeditor5-dev-bump-year": "^65.1.1",
+    "@ckeditor/ckeditor5-dev-changelog": "^65.1.1",
+    "@ckeditor/ckeditor5-dev-ci": "^65.1.1",
+    "@ckeditor/ckeditor5-dev-release-tools": "^65.1.1",
+    "@ckeditor/ckeditor5-dev-utils": "^65.1.1",
     "@types/lodash-es": "^4.17.6",
     "@vitejs/plugin-vue": "^6.0.7",
     "@vitest/browser-playwright": "^5.0.5",
