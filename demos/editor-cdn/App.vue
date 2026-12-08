@@ -43,7 +43,7 @@ import type { EventInfo, ClassicEditor } from 'https://cdn.ckeditor.com/typings/
 
 // Load CKEditor from the CDN
 const cloud = useCKEditorCloud( {
-	version: '43.0.0'
+	version: '49.2.0'
 } );
 
 const TestEditor = computed<typeof ClassicEditor | null>( () => {
@@ -73,6 +73,7 @@ const data = ref( '<p>Hello world!</p>' );
 const disabled = ref( false );
 const isTwoWayDataBindingDisabled = ref( false );
 const config = reactive( {
+	licenseKey: import.meta.env.CKEDITOR_LICENSE_KEY,
 	toolbar: [ 'heading', '|', 'bold', 'italic' ]
 } );
 
