@@ -69,7 +69,7 @@ type Demo = 'editor' | 'rich';
 
 const demo = ref<Demo>( 'editor' );
 const cloud = useCKEditorCloud( {
-	version: '43.0.0',
+	version: '49.2.0',
 	translations: [ 'de' ],
 	premium: true
 } );

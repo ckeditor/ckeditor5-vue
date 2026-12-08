@@ -21,8 +21,8 @@ import {
  * @example
  * ```ts
  * const { data } = useCKEditorCloud( {
- * 	version: '43.0.0',
- * 	languages: [ 'en', 'de' ],
+ * 	version: '49.2.0',
+ * 	translations: [ 'en', 'de' ],
  * 	premium: true
  * } );
  *
@@ -32,6 +32,7 @@ import {
  *
  * 	// ..
  * }
+ * ```
  */
 export default function useCKEditorCloud<Config extends CKEditorCloudConfig>(
 	config: MaybeRefOrGetter<Config>

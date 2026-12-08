@@ -44,7 +44,7 @@ import { loadCKEditorCloud } from '../../src/plugin.js';
 
 // Load CKEditor from the CDN
 const { CKEditor } = await loadCKEditorCloud( {
-	version: '43.0.0'
+	version: '49.2.0'
 } );
 
 const { ClassicEditor, Paragraph, Essentials, Heading, Bold, Italic } = CKEditor;
@@ -64,6 +64,7 @@ const data = ref( '<p>Hello world!</p>' );
 const disabled = ref( false );
 const isTwoWayDataBindingDisabled = ref( false );
 const config = reactive( {
+	licenseKey: import.meta.env.CKEDITOR_LICENSE_KEY,
 	toolbar: [ 'heading', '|', 'bold', 'italic' ]
 } );
 

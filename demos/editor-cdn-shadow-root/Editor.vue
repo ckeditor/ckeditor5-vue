@@ -33,7 +33,7 @@ const emit = defineEmits<{
 }>();
 
 const { data, loading, error } = useCKEditorCloud( {
-	version: 'nightly',
+	version: '49.2.0',
 	injectedStylesheetsLocation: {
 		targetNode: props.shadowRoot,
 		placement: 'end'
@@ -41,7 +41,7 @@ const { data, loading, error } = useCKEditorCloud( {
 } );
 
 const config: EditorConfig = {
-	licenseKey: import.meta.env.CKEDITOR_LICENSE_KEY ?? 'GPL',
+	licenseKey: import.meta.env.CKEDITOR_LICENSE_KEY,
 	toolbar: [ 'heading', '|', 'bold', 'italic' ]
 };
 

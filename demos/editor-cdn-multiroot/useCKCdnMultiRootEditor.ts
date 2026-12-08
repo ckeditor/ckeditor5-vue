@@ -70,6 +70,7 @@ export function createCKCdnMultiRootEditor(
 		];
 
 		public static override defaultConfig = {
+			licenseKey: import.meta.env.CKEDITOR_LICENSE_KEY,
 			toolbar: {
 				items: [
 					'undo', 'redo',
