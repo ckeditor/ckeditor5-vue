@@ -69,7 +69,7 @@ export function useMultiRootEditor<TEditorConstructor extends MultiRootEditorRel
 	// The runtime half of the reported error. The other half is the rejected `create()` below, and both
 	// are needed: reporting only covers an editor that is already running.
 	// Off the editor class rather than imported — see the note in `Ckeditor.vue`.
-	useEditorErrorReporting( instance, () => toValue( options.editor ), ( error, editor ) => {
+	useEditorErrorReporting( instance, () => resolveEditorConstructor( options.editor ), ( error, editor ) => {
 		reportError( error, {
 			phase: 'runtime',
 			editor
@@ -207,9 +207,9 @@ export function useMultiRootEditor<TEditorConstructor extends MultiRootEditorRel
 	async function initializeEditor() {
 		const creationData = cloneData( data.value );
 		const creationRootsAttributes = cloneRootsAttributes( rootsAttributes.value );
-		const Constructor = toValue( options.editor );
 
 		try {
+			const Constructor = resolveEditorConstructor( options.editor );
 			const editor = await createEditor( Constructor, creationData, creationRootsAttributes );
 
 			if ( isUnmounted.value ) {
@@ -507,6 +507,17 @@ export function useMultiRootEditor<TEditorConstructor extends MultiRootEditorRel
 		addRoot,
 		removeRoot
 	};
+}
+
+function resolveEditorConstructor<TEditorConstructor extends MultiRootEditorRelaxedConstructor>(
+	source: MaybeRefOrGetter<TEditorConstructor>
+): TEditorConstructor {
+	// An editor class is a function, so `toValue()` would call it as a getter. Only the class has `create()`.
+	if ( typeof source === 'function' && 'create' in source ) {
+		return source as TEditorConstructor;
+	}
+
+	return toValue( source );
 }
 
 function handleNewRoots(
