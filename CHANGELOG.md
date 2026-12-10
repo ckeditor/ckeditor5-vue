@@ -1,6 +1,18 @@
 Changelog
 =========
 
+## [9.0.1](https://github.com/ckeditor/ckeditor5-vue/compare/v9.0.0...v9.0.1) (December 10, 2026)
+
+### Bug fixes
+
+* The `update:modelValue` event of the `<Ckeditor>` component now has the `( value: string )` type. Before, it was typed as `( ...args: unknown[] )`, so a handler such as `@update:model-value="( value: string ) => ..."` failed the type check.
+* Fixed the `Class constructor MultiRootEditor cannot be invoked without 'new'` error thrown by `useMultiRootEditor()` when the `editor` option received the editor class directly instead of a getter or a ref. An error thrown while reading the `editor` option is now passed to `onError` with the `initialization` phase instead of escaping the `mounted` hook.
+
+### Other changes
+
+* The development environment now requires Node v26.10.
+
+
 ## [9.0.0](https://github.com/ckeditor/ckeditor5-vue/compare/v9.0.0-alpha.2...v9.0.0) (October 8, 2026)
 
 ### BREAKING CHANGES
@@ -63,15 +75,6 @@ Changelog
 ### Features
 
 * The stylesheets loaded by `useCKEditorCloud()` can now be injected into a shadow root instead of `document.head`, so the editor styles stay scoped to a web component rather than leaking into the page. Pass the root as `targetNode` of the `injectedStylesheetsLocation` option.
-
-
-## [8.2.0](https://github.com/ckeditor/ckeditor5-vue/compare/v8.2.0-alpha.0...v8.2.0) (July 13, 2026)
-
-### Features
-
-* Added experimental multi-root editor integration with the `CkeditorMultiRoot`, `CkeditorMultiRootToolbar`, and `CkeditorMultiRootEditable` components and the `useMultiRootEditor()` composable.
-
-  **This feature is experimental.** Its API is not stable and may change in any release without a major version bump.
 
 ---
 
